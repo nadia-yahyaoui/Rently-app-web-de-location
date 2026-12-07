@@ -141,3 +141,34 @@
         @apply bg-background text-foreground;
     }
 }
+
+
+/* On cible le conteneur global avec plus de force */
+.yarl__root {
+    background-color: rgba(0, 0, 0, 0.7) !important; /* 0.7 = 70% d'opacité */
+}
+
+/* On s'assure que le fond de la zone d'affichage est transparent */
+.yarl__container {
+    background-color: transparent !important;
+}
+
+/* Supprime le fond des barres d'outils en haut et en bas */
+.yarl__toolbar {
+    background-color: transparent !important;
+}
+
+.yarl__button {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); /* Ajoute une ombre aux boutons pour qu'ils restent visibles sur les images claires */
+}
+
+/* Optionnel : Agrandir un peu les icônes de zoom pour qu'elles soient plus faciles à cliquer */
+.yarl__icon {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+/* Supprime les marges noires si l'image ne prend pas tout l'écran */
+.yarl__slide_image {
+    border-radius: 8px; /* Ajoute des coins arrondis à l'image en plein écran */
+}

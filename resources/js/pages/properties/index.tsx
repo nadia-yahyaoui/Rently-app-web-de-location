@@ -1,5 +1,5 @@
 // resources/js/pages/properties/index.tsx
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, Link } from '@inertiajs/react';
 import PublicLayout from '@/layouts/public-layout';
 import { MapPin, Bed, Maximize, Search } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -206,7 +206,7 @@ export default function PropertiesIndex({
                                             </div>
                                             <div className="mt-auto pt-4 flex items-center justify-between">
                                                 <span className="text-xl font-bold text-blue-600">{property.price} <span className="text-sm font-normal text-gray-500">TND/mois</span></span>
-                                                <a href={`/properties/${property.id}`} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Voir</a>
+                                                <Link href={`/properties/${property.id}`} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Voir</Link>
                                             </div>
                                         </div>
                                     </div>
