@@ -12,12 +12,27 @@ void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
         switch (true) {
+            // 1. Pages sans layout forcé (on gère le layout dans le fichier .tsx)
             case name === 'welcome':
                 return null;
+                
+            // ✅ AJOUTEZ CES LIGNES ICI :
+            case name.startsWith('properties/'):
+                return null;
+            case name.startsWith('tenant/'):
+                return null;
+            case name.startsWith('owner/'):
+                return null;
+            case name.startsWith('admin/'):
+                return null;
+                
+            // 2. Layouts spécifiques existants
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
+                
+            // 3. Par défaut (Dashboard, etc.)
             default:
                 return AppLayout;
         }
@@ -36,5 +51,4 @@ void createInertiaApp({
     },
 });
 
-// This will set light / dark mode on load...
 initializeTheme();
