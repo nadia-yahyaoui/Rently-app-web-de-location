@@ -1,11 +1,13 @@
 // resources/js/pages/properties/show.tsx
 import { Head, Link } from '@inertiajs/react';
 import PublicLayout from '@/layouts/public-layout';
-import { MapPin, Bed, Maximize, Droplets, Zap, Wifi, ArrowLeft, User, Phone, CheckCircle2, Calendar } from 'lucide-react';
+import { MapPin, Bed, Maximize, Droplets, Zap, Wifi, ArrowLeft, User, Phone, CheckCircle2, Calendar, Mail } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useState } from 'react';
+
+import ContactModal from '@/components/properties/contact-modal';
 
 // 👇 Imports pour la Lightbox
 import Lightbox from "yet-another-react-lightbox";
@@ -13,6 +15,7 @@ import "yet-another-react-lightbox/styles.css";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
+
 
 // Correction du bug d'icône Leaflet avec React
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -28,6 +31,7 @@ export default function PropertyShow({ property }: { property: any }) {
     );
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
+    const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
     return (
         <PublicLayout>
@@ -201,8 +205,36 @@ export default function PropertyShow({ property }: { property: any }) {
                                     </div>
                                 </div>
 
-                                <button className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold transition shadow-md flex items-center justify-center gap-2">
-                                    <Phone size={20} /> Envoyer un message
+                                {/* 👇 NOUVELLES INFOS : Téléphone & Email */}
+                                <div className="space-y-3 mb-6 bg-gray-50 p-4 rounded-xl">
+                                    {property.owner.phone && (
+                                        <div className="flex items-center gap-3 text-gray-700">
+                                            <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                                <Phone size={16} className="text-blue-600" />
+                                            </div>
+                                            <a href={`tel:${property.owner.phone}`} className="font-medium hover:text-blue-600 transition">
+                                                {property.owner.phone}
+                                            </a>
+                                        </div>
+                                    )}
+                                    
+                                    {property.owner.email && (
+                                        <div className="flex items-center gap-3 text-gray-700">
+                                            <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                                <Mail size={16} className="text-blue-600" />
+                                            </div>
+                                            <a href={`mailto:${property.owner.email}`} className="font-medium hover:text-blue-600 transition break-all">
+                                                {property.owner.email}
+                                            </a>
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button 
+                                    onClick={() => setIsContactModalOpen(true)}
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold transition shadow-md flex items-center justify-center gap-2"
+                                >
+                                    <Phone size={20} /> Écrire un message
                                 </button>
                                 
                                 <p className="text-center text-xs text-gray-400 mt-4 leading-relaxed">
@@ -225,6 +257,14 @@ export default function PropertyShow({ property }: { property: any }) {
                 zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
                 thumbnails={{ position: "bottom", width: 120, height: 80, border: 2, borderRadius: 4, padding: 4, gap: 12 }}
                 animation={{ fade: 250, swipe: 300 }}
+            />
+            {/* la modale message */}
+            <ContactModal 
+                isOpen={isContactModalOpen}
+                onClose={() => setIsContactModalOpen(false)}
+                ownerName={property.owner.name}
+                propertyTitle={property.title}
+                propertyId={property.id}
             />
         </PublicLayout>
     );
