@@ -1,6 +1,6 @@
 // resources/js/pages/owner/dashboard.tsx
 import { Head, Link } from '@inertiajs/react';
-import { Home, MessageSquare, Clock, CheckCircle, PlusCircle, Eye } from 'lucide-react';
+import { Home, MessageSquare, Clock, CheckCircle, PlusCircle, Eye, AlertCircle } from 'lucide-react';
 
 interface Stats {
     total_properties: number;
@@ -16,6 +16,7 @@ interface Property {
     city: string;
     price: number;
     status: 'pending' | 'approved' | 'rejected' | 'rented';
+    rejection_reason?: string | null; // 👈 Ajouté
     messages_count: number;
     images: { image_path: string }[];
 }
@@ -26,14 +27,31 @@ interface Props {
 }
 
 export default function OwnerDashboard({ stats, properties }: Props) {
-    // Fonction pour afficher le badge de statut
-    const getStatusBadge = (status: string) => {
-        switch (status) {
-            case 'approved': return <span className="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-semibold">Approuvée</span>;
-            case 'pending': return <span className="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-md text-xs font-semibold">En attente</span>;
-            case 'rejected': return <span className="bg-red-100 text-red-700 px-2 py-1 rounded-md text-xs font-semibold">Refusée</span>;
-            case 'rented': return <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md text-xs font-semibold">Louée</span>;
-            default: return null;
+    // 👇 Fonction mise à jour pour gérer le motif de refus
+    const getStatusBadge = (property: Property) => {
+        switch (property.status) {
+            case 'approved':
+                return <span className="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-semibold">Approuvée</span>;
+            case 'pending':
+                return <span className="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-md text-xs font-semibold">En attente</span>;
+            case 'rejected':
+                return (
+                    <div className="flex flex-col gap-1">
+                        <span className="bg-red-100 text-red-700 px-2 py-1 rounded-md text-xs font-semibold w-fit">Refusée</span>
+                        {property.rejection_reason && (
+                            <div className="flex items-start gap-1 text-[11px] text-red-600 max-w-[200px] leading-tight">
+                                <AlertCircle size={12} className="mt-0.5 flex-shrink-0" />
+                                <span title={property.rejection_reason}>
+                                    {property.rejection_reason}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                );
+            case 'rented':
+                return <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md text-xs font-semibold">Louée</span>;
+            default:
+                return null;
         }
     };
 
@@ -51,7 +69,6 @@ export default function OwnerDashboard({ stats, properties }: Props) {
                             <p className="text-gray-500 mt-1">Bienvenue, voici un résumé de votre activité.</p>
                         </div>
                         <div className="flex gap-3 w-full md:w-auto">
-                            {/* 👇 NOUVEAU : Bouton vers la messagerie */}
                             <Link 
                                 href="/owner/messages" 
                                 className="flex-1 md:flex-none bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-5 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 shadow-sm"
@@ -153,7 +170,8 @@ export default function OwnerDashboard({ stats, properties }: Props) {
                                                     </div>
                                                 </td>
                                                 <td className="px-6 py-4 font-medium text-gray-900">{property.price} TND</td>
-                                                <td className="px-6 py-4">{getStatusBadge(property.status)}</td>
+                                                {/* 👇 On passe l'objet complet property au lieu de juste le status */}
+                                                <td className="px-6 py-4">{getStatusBadge(property)}</td>
                                                 <td className="px-6 py-4">
                                                     <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-xs font-semibold">
                                                         {property.messages_count} message(s)
