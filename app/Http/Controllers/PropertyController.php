@@ -68,14 +68,19 @@ class PropertyController extends Controller
      */
     public function show(Property $property)
     {
-        // On s'assure que l'annonce est approuvée (sécurité)
         abort_if($property->status !== 'approved', 404);
 
-        // On charge les relations utiles (propriétaire, images, commentaires)
         $property->load(['owner', 'images', 'comments.user']);
 
+        // 👇 On ne calcule is_favorite que si l'utilisateur est un locataire connecté
+        $isFavorite = false;
+        if (auth()->check() && auth()->user()->role === 'tenant') {
+            $isFavorite = auth()->user()->favorites()->where('property_id', $property->id)->exists();
+        }
+
         return Inertia::render('properties/show', [
-            'property' => $property
+            'property' => $property,
+            'isFavorite' => $isFavorite,
         ]);
     }
 }

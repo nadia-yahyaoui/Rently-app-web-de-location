@@ -36,6 +36,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/dashboard', [TenantDashboard::class, 'index'])->name('dashboard');
         Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites');
         Route::get('/messages', [TenantMessageController::class, 'index'])->name('messages');
+        Route::post('/properties/{property}/favorite', [FavoriteController::class, 'toggle'])->name('properties.favorite');
     });
 
     // Espace Propriétaire

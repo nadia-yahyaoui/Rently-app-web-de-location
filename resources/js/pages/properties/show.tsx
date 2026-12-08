@@ -1,7 +1,7 @@
 // resources/js/pages/properties/show.tsx
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage, router } from '@inertiajs/react';
 import PublicLayout from '@/layouts/public-layout';
-import { MapPin, Bed, Maximize, Droplets, Zap, Wifi, ArrowLeft, User, Phone, CheckCircle2, Calendar, Mail } from 'lucide-react';
+import { MapPin, Bed, Maximize, Droplets, Zap, Wifi, ArrowLeft, User, Phone, CheckCircle2, Calendar, Mail, Heart } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -16,7 +16,6 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 
-
 // Correction du bug d'icône Leaflet avec React
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -25,15 +24,26 @@ L.Icon.Default.mergeOptions({
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-export default function PropertyShow({ property }: { property: any }) {
+// 👇 On ajoute isFavorite dans les props
+export default function PropertyShow({ property, isFavorite: initialIsFavorite }: { property: any, isFavorite: boolean }) {
     const [mainImage, setMainImage] = useState(
         property.images[0]?.image_path || 'https://via.placeholder.com/800x400'
     );
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+    const [isFavorite, setIsFavorite] = useState(initialIsFavorite); // 👈 État local
+
     const { auth } = usePage<{ auth: { user: any } }>().props;
     const isAuthenticated = !!auth?.user;
+    const isTenant = auth?.user?.role === 'tenant';
+
+    const toggleFavorite = () => {
+        router.post(`/properties/${property.id}/favorite`, {}, {
+            preserveScroll: true,
+            onSuccess: () => setIsFavorite(!isFavorite)
+        });
+    };
 
     return (
         <PublicLayout>
@@ -91,7 +101,20 @@ export default function PropertyShow({ property }: { property: any }) {
                             <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100">
                                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                                     <div>
-                                        <h1 className="text-2xl md:text-3xl font-bold text-gray-900">{property.title}</h1>
+                                        <div className="flex items-center gap-3">
+                                            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">{property.title}</h1>
+                                            
+                                            {/* 👇 BOUTON FAVORI (uniquement pour les locataires) */}
+                                            {isAuthenticated && isTenant && (
+                                                <button 
+                                                    onClick={toggleFavorite}
+                                                    className={`p-2 rounded-full transition-colors ${isFavorite ? 'bg-red-50 text-red-500' : 'bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-red-50'}`}
+                                                    title={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
+                                                >
+                                                    <Heart size={24} fill={isFavorite ? "currentColor" : "none"} />
+                                                </button>
+                                            )}
+                                        </div>
                                         <p className="text-gray-500 mt-2 flex items-center gap-2">
                                             <MapPin size={18} className="text-blue-500" /> 
                                             {property.street_address}, {property.neighborhood && `${property.neighborhood}, `}{property.city}
