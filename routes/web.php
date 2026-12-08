@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\HomeController;
 
 use App\Http\Controllers\Tenant\FavoriteController;
 use App\Http\Controllers\Tenant\MessageController as TenantMessageController;
@@ -15,7 +16,7 @@ use App\Http\Controllers\Owner\MessageController as OwnerMessageController;
 use App\Http\Controllers\Owner\PropertyController as OwnerPropertyController;
 
 // Routes publiques
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
 Route::get('/properties/{property}', [PropertyController::class, 'show'])->name('properties.show');
 
