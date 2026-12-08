@@ -1,6 +1,7 @@
 // resources/js/pages/tenant/messages/index.tsx
 import { Head, Link } from '@inertiajs/react';
 import { MessageSquare, ArrowRight } from 'lucide-react';
+import TenantSidebar from '@/components/layout/tenant-sidebar';
 
 interface Conversation {
     user: { id: number; name: string; email: string };
@@ -11,54 +12,54 @@ interface Conversation {
 
 export default function TenantMessagesIndex({ conversations }: { conversations: Conversation[] }) {
     return (
-        <>
-            <Head title="Mes Messages" />
-            <div className="min-h-screen bg-slate-50 py-8">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                        <MessageSquare size={28} className="text-blue-600" /> Mes Messages
-                    </h1>
+        <div className="flex min-h-screen bg-slate-50">
+            <TenantSidebar />
+            <main className="flex-1 p-8">
+                <Head title="Mes Messages" />
+                
+                <h1 className="text-3xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                    <MessageSquare size={28} className="text-blue-600" /> Mes Messages
+                </h1>
 
-                    {conversations.length > 0 ? (
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100 overflow-hidden">
-                            {conversations.map((conv, index) => (
-                                <Link 
-                                    key={index} 
-                                    href={`/tenant/messages/${conv.user.id}`}
-                                    className="flex items-center justify-between p-6 hover:bg-gray-50 transition"
-                                >
-                                    <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center font-bold text-lg">
-                                            {conv.user.name.substring(0, 2).toUpperCase()}
-                                        </div>
-                                        <div>
-                                            <h3 className="font-bold text-gray-900">{conv.user.name}</h3>
-                                            <p className="text-sm text-gray-500 truncate max-w-md">{conv.last_message}</p>
-                                        </div>
+                {conversations.length > 0 ? (
+                    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100 overflow-hidden">
+                        {conversations.map((conv, index) => (
+                            <Link 
+                                key={index} 
+                                href={`/tenant/messages/${conv.user.id}`}
+                                className="flex items-center justify-between p-6 hover:bg-gray-50 transition"
+                            >
+                                <div className="flex items-center gap-4">
+                                    <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center font-bold text-lg">
+                                        {conv.user.name.substring(0, 2).toUpperCase()}
                                     </div>
-                                    <div className="flex items-center gap-4">
-                                        <div className="text-right">
-                                            <p className="text-xs text-gray-400">{conv.last_message_date}</p>
-                                            {conv.unread_count > 0 && (
-                                                <span className="inline-block mt-1 bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                                                    {conv.unread_count} nouveau
-                                                </span>
-                                            )}
-                                        </div>
-                                        <ArrowRight className="text-gray-400" size={20} />
+                                    <div>
+                                        <h3 className="font-bold text-gray-900">{conv.user.name}</h3>
+                                        <p className="text-sm text-gray-500 truncate max-w-md">{conv.last_message}</p>
                                     </div>
-                                </Link>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
-                            <MessageSquare size={48} className="mx-auto text-gray-300 mb-4" />
-                            <h3 className="text-lg font-semibold text-gray-900">Aucun message</h3>
-                            <p className="text-gray-500 mt-1">Vous n'avez pas encore de conversation.</p>
-                        </div>
-                    )}
-                </div>
-            </div>
-        </>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <div className="text-right">
+                                        <p className="text-xs text-gray-400">{conv.last_message_date}</p>
+                                        {conv.unread_count > 0 && (
+                                            <span className="inline-block mt-1 bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                                                {conv.unread_count} nouveau
+                                            </span>
+                                        )}
+                                    </div>
+                                    <ArrowRight className="text-gray-400" size={20} />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+                        <MessageSquare size={48} className="mx-auto text-gray-300 mb-4" />
+                        <h3 className="text-lg font-semibold text-gray-900">Aucun message</h3>
+                        <p className="text-gray-500 mt-1">Vous n'avez pas encore de conversation.</p>
+                    </div>
+                )}
+            </main>
+        </div>
     );
 }
