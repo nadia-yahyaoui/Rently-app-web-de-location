@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\MessageController;
 
+use App\Http\Controllers\Tenant\FavoriteController;
+use App\Http\Controllers\Tenant\MessageController as TenantMessageController;
 use App\Http\Controllers\Tenant\DashboardController as TenantDashboard;
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
@@ -32,6 +34,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Espace Locataire
     Route::middleware(['role:tenant'])->prefix('tenant')->name('tenant.')->group(function () {
         Route::get('/dashboard', [TenantDashboard::class, 'index'])->name('dashboard');
+        Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites');
+        Route::get('/messages', [TenantMessageController::class, 'index'])->name('messages');
     });
 
     // Espace Propriétaire
