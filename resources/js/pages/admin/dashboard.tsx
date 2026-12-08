@@ -65,9 +65,17 @@ export default function AdminDashboard({ stats, pendingProperties }: Props) {
             <div className="min-h-screen bg-slate-50 py-8">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
-                    <div className="mb-8">
-                        <h1 className="text-3xl font-bold text-gray-900">Administration</h1>
-                        <p className="text-gray-500 mt-1">Gérez la plateforme et modérez les annonces.</p>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <h1 className="text-3xl font-bold text-gray-900">Administration</h1>
+                            <p className="text-gray-500 mt-1">Gérez la plateforme et modérez les annonces.</p>
+                        </div>
+                        <Link 
+                            href="/admin/users" 
+                            className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-sm"
+                        >
+                            <Users size={20} /> Gérer les utilisateurs
+                        </Link>
                     </div>
 
                     {/* Cartes de Statistiques */}

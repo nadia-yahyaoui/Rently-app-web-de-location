@@ -62,6 +62,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
         Route::post('/properties/{property}/approve', [AdminDashboard::class, 'approve'])->name('properties.approve');
         Route::post('/properties/{property}/reject', [AdminDashboard::class, 'reject'])->name('properties.reject');
+        Route::get('/users', [AdminDashboard::class, 'users'])->name('users.index');
+        Route::post('/users/{user}/toggle-block', [AdminDashboard::class, 'toggleBlock'])->name('users.toggleBlock');
     });
 
     // Envoi de message depuis la page publique (Locataire -> Propriétaire)

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Property;
+use App\Models\User;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 
@@ -51,5 +52,28 @@ class DashboardController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Annonce refusée. Le propriétaire verra le motif.');
+    }
+
+    // Affiche la liste des utilisateurs
+    public function users()
+    {
+        $users = User::where('role', '!=', 'admin') // On ne montre pas les admins
+            ->withCount('properties') // Nombre d'annonces pour les propriétaires
+            ->latest()
+            ->get();
+
+        return Inertia::render('admin/users/index', [
+            'users' => $users,
+        ]);
+    }
+
+    // Bloquer ou débloquer un utilisateur
+    public function toggleBlock(User $user)
+    {
+        // On inverse le statut actuel
+        $user->update(['is_blocked' => !$user->is_blocked]);
+        
+        $message = $user->is_blocked ? 'Utilisateur bloqué.' : 'Utilisateur débloqué.';
+        return redirect()->back()->with('success', $message);
     }
 }
