@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleAppearance::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
+            \App\Http\Middleware\EnsureUserIsNotBlocked::class, // 👈 Ajouté ici
         ]);
 
         // 👇 L'alias 'role' est déclaré ICI, à l'intérieur de la fonction
