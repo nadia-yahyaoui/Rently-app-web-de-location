@@ -1,5 +1,5 @@
 // resources/js/pages/properties/show.tsx
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/layouts/public-layout';
 import { MapPin, Bed, Maximize, Droplets, Zap, Wifi, ArrowLeft, User, Phone, CheckCircle2, Calendar, Mail } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -32,6 +32,8 @@ export default function PropertyShow({ property }: { property: any }) {
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+    const { auth } = usePage<{ auth: { user: any } }>().props;
+    const isAuthenticated = !!auth?.user;
 
     return (
         <PublicLayout>
@@ -230,12 +232,21 @@ export default function PropertyShow({ property }: { property: any }) {
                                     )}
                                 </div>
 
-                                <button 
-                                    onClick={() => setIsContactModalOpen(true)}
-                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold transition shadow-md flex items-center justify-center gap-2"
-                                >
-                                    <Phone size={20} /> Écrire un message
-                                </button>
+                                {isAuthenticated ? (
+                                    <button 
+                                        onClick={() => setIsContactModalOpen(true)}
+                                        className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold transition shadow-md flex items-center justify-center gap-2"
+                                    >
+                                        <Phone size={20} /> Écrire un message
+                                    </button>
+                                ) : (
+                                    <Link 
+                                        href="/login"
+                                        className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold transition shadow-md flex items-center justify-center gap-2"
+                                    >
+                                        <User size={20} /> Connectez-vous pour contacter
+                                    </Link>
+                                )}
                                 
                                 <p className="text-center text-xs text-gray-400 mt-4 leading-relaxed">
                                     En cliquant, vous pourrez discuter directement avec le propriétaire.

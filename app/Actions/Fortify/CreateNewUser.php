@@ -22,12 +22,16 @@ class CreateNewUser implements CreatesNewUsers
         Validator::make($input, [
             ...$this->profileRules(),
             'password' => $this->passwordRules(),
+            // 👇 AJOUT : Validation du rôle
+            'role' => ['required', 'in:tenant,owner'],
         ])->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => $input['password'],
+            // 👇 AJOUT : Enregistrement du rôle
+            'role' => $input['role'],
         ]);
     }
 }

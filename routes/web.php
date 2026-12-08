@@ -1,23 +1,46 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PropertyController; // <-- On importe le contrôleur
+use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\MessageController;
+use App\Http\Controllers\Tenant\DashboardController as TenantDashboard;
+use App\Http\Controllers\Owner\DashboardController as OwnerDashboard;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 
-// Route existante (Accueil)
+// Routes publiques
 Route::inertia('/', 'welcome')->name('home');
-
-// --- NOUVELLES ROUTES PUBLIQUES ---
-// Page de recherche avec la liste et la carte
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
-
-// Page de détail d'une annonce spécifique
 Route::get('/properties/{property}', [PropertyController::class, 'show'])->name('properties.show');
-// ----------------------------------
 
+// Routes protégées
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
     
-    // C'est ici que nous ajouterons plus tard les routes pour Tenant, Owner et Admin
+    // Route dashboard "générique" qui redirige selon le rôle
+    Route::get('/dashboard', function () {
+        return match (auth()->user()->role) {
+            'owner' => redirect()->route('owner.dashboard'),
+            'admin' => redirect()->route('admin.dashboard'),
+            default => redirect()->route('tenant.dashboard'),
+        };
+    })->name('dashboard');
+
+    // Espace Locataire
+    Route::middleware(['role:tenant'])->prefix('tenant')->name('tenant.')->group(function () {
+        Route::get('/dashboard', [TenantDashboard::class, 'index'])->name('dashboard');
+    });
+
+    // Espace Propriétaire
+    Route::middleware(['role:owner'])->prefix('owner')->name('owner.')->group(function () {
+        Route::get('/dashboard', [OwnerDashboard::class, 'index'])->name('dashboard');
+    });
+
+    // Espace Admin
+    Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+    });
+
+    // Envoi de message
+    Route::post('/properties/{property}/message', [MessageController::class, 'store'])->name('properties.message');
 });
 
 require __DIR__.'/settings.php';

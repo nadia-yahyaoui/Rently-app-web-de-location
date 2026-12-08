@@ -42,4 +42,9 @@ class Property extends Model
     {
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
+    
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
 }
