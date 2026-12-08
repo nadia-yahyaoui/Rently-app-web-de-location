@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Property;
+use App\Mail\PropertyApproved;
+use App\Mail\PropertyRejected;
 use App\Models\User;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class DashboardController extends Controller
 {
@@ -36,10 +39,13 @@ class DashboardController extends Controller
     public function approve(Property $property)
     {
         $property->update(['status' => 'approved']);
-        return redirect()->back()->with('success', 'Annonce approuvée avec succès.');
+        
+        // 👇 Envoi de l'email au propriétaire
+        Mail::to($property->owner->email)->send(new PropertyApproved($property));
+
+        return redirect()->back()->with('success', 'Annonce approuvée et propriétaire notifié par email.');
     }
 
-    // Refuser une annonce (avec motif)
     public function reject(Request $request, Property $property)
     {
         $request->validate([
@@ -51,7 +57,10 @@ class DashboardController extends Controller
             'rejection_reason' => $request->rejection_reason,
         ]);
 
-        return redirect()->back()->with('success', 'Annonce refusée. Le propriétaire verra le motif.');
+        // 👇 Envoi de l'email au propriétaire
+        Mail::to($property->owner->email)->send(new PropertyRejected($property));
+
+        return redirect()->back()->with('success', 'Annonce refusée et propriétaire notifié par email.');
     }
 
     // Affiche la liste des utilisateurs

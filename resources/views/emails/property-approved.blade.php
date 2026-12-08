@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8fafc; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header { background: #16a34a; color: white; padding: 30px; text-align: center; }
+        .content { padding: 30px; color: #374151; }
+        .button { display: inline-block; background: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="margin: 0;">✅ Annonce approuvée !</h1>
+        </div>
+        <div class="content">
+            <p>Bonjour <strong>{{ $property->owner->name }}</strong>,</p>
+            <p>Nous avons le plaisir de vous informer que votre annonce <strong>"{{ $property->title }}"</strong> a été approuvée par notre équipe de modération.</p>
+            <p>Elle est désormais visible sur le site et les locataires peuvent la consulter.</p>
+            <a href="{{ url('/properties/' . $property->id) }}" class="button">Voir mon annonce</a>
+            <p style="margin-top: 30px; font-size: 14px; color: #9ca3af;">L'équipe Rently</p>
+        </div>
+    </div>
+</body>
+</html>
