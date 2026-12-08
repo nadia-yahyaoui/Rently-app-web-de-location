@@ -6,6 +6,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\Tenant\DashboardController as TenantDashboard;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Owner\MessageController as OwnerMessageController;
 
 // Routes publiques
 Route::inertia('/', 'welcome')->name('home');
@@ -32,6 +33,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Espace Propriétaire
     Route::middleware(['role:owner'])->prefix('owner')->name('owner.')->group(function () {
         Route::get('/dashboard', [OwnerDashboard::class, 'index'])->name('dashboard');
+        // 👇 On utilise l'alias OwnerMessageController
+        Route::get('/messages', [OwnerMessageController::class, 'index'])->name('messages.index');
+        Route::get('/messages/{user}', [OwnerMessageController::class, 'show'])->name('messages.show');
+        Route::post('/messages/{user}', [OwnerMessageController::class, 'store'])->name('messages.store');
     });
 
     // Espace Admin
@@ -39,7 +44,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
     });
 
-    // Envoi de message
+    // Envoi de message depuis la page publique (Locataire -> Propriétaire)
     Route::post('/properties/{property}/message', [MessageController::class, 'store'])->name('properties.message');
 });
 

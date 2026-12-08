@@ -50,12 +50,26 @@ export default function OwnerDashboard({ stats, properties }: Props) {
                             <h1 className="text-3xl font-bold text-gray-900">Tableau de bord</h1>
                             <p className="text-gray-500 mt-1">Bienvenue, voici un résumé de votre activité.</p>
                         </div>
-                        <Link 
-                            href="/owner/properties/create" 
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-sm"
-                        >
-                            <PlusCircle size={20} /> Nouvelle annonce
-                        </Link>
+                        <div className="flex gap-3 w-full md:w-auto">
+                            {/* 👇 NOUVEAU : Bouton vers la messagerie */}
+                            <Link 
+                                href="/owner/messages" 
+                                className="flex-1 md:flex-none bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-5 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 shadow-sm"
+                            >
+                                <MessageSquare size={20} /> Mes messages
+                                {stats.unread_messages > 0 && (
+                                    <span className="bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                                        {stats.unread_messages}
+                                    </span>
+                                )}
+                            </Link>
+                            <Link 
+                                href="/owner/properties/create" 
+                                className="flex-1 md:flex-none bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 shadow-sm"
+                            >
+                                <PlusCircle size={20} /> Nouvelle annonce
+                            </Link>
+                        </div>
                     </div>
 
                     {/* Cartes de Statistiques */}
@@ -103,8 +117,11 @@ export default function OwnerDashboard({ stats, properties }: Props) {
 
                     {/* Liste des annonces */}
                     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                        <div className="p-6 border-b border-gray-100">
+                        <div className="p-6 border-b border-gray-100 flex justify-between items-center">
                             <h2 className="text-xl font-bold text-gray-900">Mes Annonces</h2>
+                            <Link href="/properties" className="text-sm text-blue-600 hover:underline">
+                                Voir le site public
+                            </Link>
                         </div>
                         
                         {properties.length > 0 ? (
