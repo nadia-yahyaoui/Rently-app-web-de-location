@@ -1,6 +1,7 @@
 // resources/js/pages/owner/dashboard.tsx
 import { Head, Link } from '@inertiajs/react';
 import { Home, MessageSquare, Clock, CheckCircle, PlusCircle, Eye, AlertCircle } from 'lucide-react';
+import OwnerSidebar from '@/components/layout/owner-sidebar';
 
 interface Stats {
     total_properties: number;
@@ -56,7 +57,10 @@ export default function OwnerDashboard({ stats, properties }: Props) {
     };
 
     return (
-        <>
+        <div className="flex min-h-screen bg-slate-50">
+            <OwnerSidebar />
+            <main className="flex-1 p-8">
+
             <Head title="Dashboard Propriétaire" />
             
             <div className="min-h-screen bg-slate-50">
@@ -216,6 +220,7 @@ export default function OwnerDashboard({ stats, properties }: Props) {
                     </div>
                 </div>
             </div>
-        </>
+            </main>
+        </div>
     );
 }

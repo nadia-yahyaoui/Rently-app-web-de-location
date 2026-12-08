@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useState, useRef } from 'react';
+import OwnerSidebar from '@/components/layout/owner-sidebar';
 
 // Correction de l'icône Leaflet
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -89,7 +90,10 @@ export default function CreateProperty() {
     };
 
     return (
-        <>
+        <div className="flex min-h-screen bg-slate-50">
+            <OwnerSidebar />
+            <main className="flex-1 p-8">
+
             <Head title="Créer une annonce" />
             <div className="min-h-screen bg-slate-50 py-8">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -321,6 +325,7 @@ export default function CreateProperty() {
                     </form>
                 </div>
             </div>
-        </>
+        </main>
+        </div>
     );
 }

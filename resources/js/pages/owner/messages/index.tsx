@@ -1,6 +1,7 @@
 // resources/js/pages/owner/messages/index.tsx
 import { Head, Link } from '@inertiajs/react';
 import { MessageSquare, User, ArrowRight } from 'lucide-react';
+import OwnerSidebar from '@/components/layout/owner-sidebar';
 
 interface Conversation {
     user: { id: number; name: string; email: string };
@@ -11,7 +12,10 @@ interface Conversation {
 
 export default function MessagesIndex({ conversations }: { conversations: Conversation[] }) {
     return (
-        <>
+        <div className="flex min-h-screen bg-slate-50">
+            <OwnerSidebar />
+            <main className="flex-1 p-8">
+
             <Head title="Mes Messages" />
             <div className="min-h-screen bg-slate-50 py-8">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -59,6 +63,7 @@ export default function MessagesIndex({ conversations }: { conversations: Conver
                     )}
                 </div>
             </div>
-        </>
+        </main>
+        </div>
     );
 }
